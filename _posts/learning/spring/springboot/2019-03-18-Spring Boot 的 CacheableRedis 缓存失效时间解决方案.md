@@ -96,7 +96,6 @@ public class SsoCache {
 public String getTokenByGsid(String gsid) {
 }
 
-
 ```
 
 ## 效果展示

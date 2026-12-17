@@ -83,7 +83,6 @@ public void destroy() {
     fileSystem = null;
 }
 
-
 ```
 
 ### 2.2 创建目录
@@ -95,7 +94,6 @@ public void destroy() {
 public void mkDir() throws Exception {
     fileSystem.mkdirs(new Path("/hdfs-api/test0/"));
 }
-
 
 ```
 
@@ -137,7 +135,6 @@ public void exist() throws Exception {
     System.out.println(exists);
 }
 
-
 ```
 
 ### 2.6 查看文件内容
@@ -151,7 +148,6 @@ public void readToString() throws Exception {
     String context = inputStreamToString(inputStream, "utf-8");
     System.out.println(context);
 }
-
 
 ```
 
@@ -194,7 +190,6 @@ public void rename() throws Exception {
     System.out.println(result);
 }
 
-
 ```
 
 ### 2.8 删除目录或文件
@@ -221,7 +216,6 @@ public void copyFromLocalFile() throws Exception {
     Path dst = new Path("/hdfs-api/test/");
     fileSystem.copyFromLocalFile(src, dst);
 }
-
 
 ```
 
@@ -275,7 +269,6 @@ public void listFiles() throws Exception {
     }
 }
 
-
 ```
 
 FileStatus 中包含了文件的基本信息，比如文件路径，是否是文件夹，修改时间，访问时间，所有者，所属组，文件权限，是否是符号链接等，输出内容示例如下：
@@ -303,7 +296,6 @@ public void listFilesRecursive() throws Exception {
         System.out.println(files.next());
     }
 }
-
 
 ```
 
@@ -334,7 +326,6 @@ public void getFileBlockLocations() throws Exception {
         System.out.println(block);
     }
 }
-
 
 ```
 

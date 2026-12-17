@@ -83,6 +83,6 @@ Optional<String> name = userOpt
 
 ## 相关阅读
 
-- [Java8 新特性实战](/posts/java8-new-features-practice/)
-- [Lambda介绍](/posts/lambda-introduction/)
-- [Guava 常用功能](/posts/guava-common-features/)
+- [Java8 新特性实战](/posts/2022/04/09/java8-new-features-practice/)
+- [Lambda介绍](/posts/2022/09/01/lambda-introduction/)
+- [Guava 常用功能](/posts/2021/02/27/guava-common-features/)

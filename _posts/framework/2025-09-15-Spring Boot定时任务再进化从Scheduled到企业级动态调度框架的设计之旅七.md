@@ -125,7 +125,6 @@ public interface DistributedLockProvider
     Optional<Lock> tryLock(String lockKey, Duration lockAtMostFor);
 }
 
-
 ```
 
 * `tryLock(lockKey, lockAtMostFor)`:

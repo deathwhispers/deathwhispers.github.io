@@ -38,3 +38,6 @@ mvnw.cmd
 # Python cache
 __pycache__/
 *.pyc
+
+# 本地敏感配置（代理节点/订阅，禁止入库）
+assets/personal/clash/

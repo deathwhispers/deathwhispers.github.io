@@ -35,7 +35,7 @@ updated: 2025-03-12 18:26
 
 下载所需版本的 Spark，官网下载地址：http://spark.apache.org/downloads.html
 
-![](/assets/images/learning/bigdata/spark/spark-high-availability-cluster-setup-with-zookeeper/f43f0007caa7a0bd1fca3e2b04e7044f.png)
+![](/assets/images/learning/bigdata/spark/spark-development-environment-setup/f43f0007caa7a0bd1fca3e2b04e7044f.png)
 
 下载后进行解压：
 

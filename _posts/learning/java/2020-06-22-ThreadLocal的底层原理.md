@@ -56,7 +56,6 @@ public void handle() {
     }
 }
 
-
 ```
 
 关键点：`set` 和 `remove` 成对出现，尤其在 web 容器线程池、MQ 消费线程池中。
@@ -75,6 +74,6 @@ public void handle() {
 
 ## 相关阅读
 
-- [Java 并发学习索引](/posts/java-concurrency-study-index/)
-- [线程通信-等待通知机制（整合版）](/posts/thread-communication-wait-notify/)
-- [第3章：Java并发包中的ThreadLocalRandom类原理剖析](/posts/java-thread-local-random-principle-analysis/)
+- [Java 并发学习索引](/posts/2026/04/20/java-concurrency-study-index/)
+- [线程通信-等待通知机制（整合版）](/posts/2019/10/01/thread-communication-wait-notify/)
+- [第3章：Java并发包中的ThreadLocalRandom类原理剖析](/posts/2020/01/01/java-thread-local-random-principle-analysis/)

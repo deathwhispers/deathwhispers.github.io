@@ -23,11 +23,11 @@ updated: 2020-04-07 18:00
 
 # 2. ApplicationContext 的架构图
 
-![ApplicationContext架构图](/assets/images/learning/spring/springsourcecode/dead-dive-spring4-understand-spring-ioc-with-this-picture/dde0bf4ae9014ec73c80f4c45045850a.jpeg)
+![ApplicationContext架构图](/assets/images/learning/spring/springsourcecode/applicationcontext-interface-architecture-analysis/dde0bf4ae9014ec73c80f4c45045850a.jpeg)
 
 # 3. load BeanDefinition 的全流程
 
-![load BeanDefinition全流程](/assets/images/learning/spring/springsourcecode/dead-dive-spring4-understand-spring-ioc-with-this-picture/38419d23d29c83a4758f73f85281e076.png)
+![load BeanDefinition全流程](/assets/images/learning/spring/springsourcecode/ioc-load-bean-definitions-summary/38419d23d29c83a4758f73f85281e076.png)
 
 # 4. get Bean 的全流程
 

@@ -25,7 +25,7 @@ updated: 2020-07-09 18:00
 
 在前文提过，IoC 容器的初始化过程分为三步骤：Resource 定位、BeanDefinition 的载入和解析，BeanDefinition 注册。
 
-![IoC容器初始化整体步骤](/assets/images/learning/spring/springsourcecode/ioc-load-bean-definitions-summary/1e395ffbda4fe58a49897854a7d72ce9.png)
+![IoC容器初始化整体步骤](/assets/images/learning/spring/springsourcecode/ioc-load-bean-definition/1e395ffbda4fe58a49897854a7d72ce9.png)
 
 整体步骤
 

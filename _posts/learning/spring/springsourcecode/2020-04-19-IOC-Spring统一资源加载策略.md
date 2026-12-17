@@ -313,7 +313,6 @@ public ClassLoader getClassLoader() {
     return (this.classLoader != null ? this.classLoader : ClassUtils.getDefaultClassLoader());
 }
 
-
 ```
 
 - 另外，也可以调用
@@ -371,7 +370,6 @@ protected Resource getResourceByPath(String path) {
     return new ClassPathContextResource(path, getClassLoader());
 }
 
-
 ```
 
 - 再次，若
@@ -421,7 +419,6 @@ public void addProtocolResolver(ProtocolResolver resolver) {
     Assert.notNull(resolver, "ProtocolResolver must not be null");
     this.protocolResolvers.add(resolver);
 }
-
 
 ```
 
@@ -563,7 +560,6 @@ ClassLoader classLoader) {
     this.resourceLoader = new DefaultResourceLoader(classLoader);
 }
 
-
 ```
 
 - PathMatchingResourcePatternResolver 在实例化的时候，可以指定一个 ResourceLoader，如果不指定的话，它会在内部构造一个 DefaultResourceLoader 。
@@ -580,7 +576,6 @@ public Resource getResource(String location) {
 public ResourceLoader getResourceLoader() {
     return this.resourceLoader;
 }
-
 
 ```
 
@@ -653,7 +648,6 @@ protected Resource[] findAllClassPathResources(String location) throws IOExcepti
     Resource[0]);
 }
 
-
 ```
 
 真正执行加载的是在 #doFindAllClassPathResources(…) 方法，代码如下：
@@ -694,7 +688,6 @@ IOException {
     return new CompoundEnumeration<>(tmp);
 }
 
-
 ```
 
 ```text
@@ -710,7 +703,6 @@ IOException {
 protected Resource convertClassLoaderURL(URL url) {
     return new UrlResource(url);
 }
-
 
 ```
 
@@ -801,7 +793,6 @@ protected String determineRootDir(String location) {
     } // 截取根目录
     return location.substring(0, rootDirEnd);
 }
-
 
 ```
 

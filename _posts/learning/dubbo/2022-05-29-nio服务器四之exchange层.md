@@ -35,7 +35,7 @@ updated: 2022-05-29 18:33
 
 胖友在看下面这张图，是否就亲切多了 ：
 
-![协议图](/assets/images/learning/dubbo/dubbo-nio-server-exchange/560ea52f313f12fe4d284b496572df56.png)
+![协议图](/assets/images/learning/dubbo/dubbo-nio-server-abstract-api/560ea52f313f12fe4d284b496572df56.png)
 
 类图
 

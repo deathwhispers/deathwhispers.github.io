@@ -35,7 +35,6 @@ public DefaultHttpRequestRetryHandler(int retryCount, boolean requestSentRetryEn
     this.requestSentRetryEnabled = requestSentRetryEnabled;
 }
 
-
 ```
 
 ## 4. 重连机制工作原理
@@ -107,7 +106,6 @@ final HttpContext context) {
     // otherwise do not retry
     return false;
 }
-
 
 ```
 

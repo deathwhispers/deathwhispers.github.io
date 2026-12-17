@@ -146,7 +146,7 @@ updated: 2023-06-07 18:33
 
 进入 路灯详情 仪表板的 编辑模式，
 
-![](assets/images/iot/thingsboard/2023-07-17-thingsboard-device-list-and-status-jump/9973efb1ba80d1a5998892a38b6f5c87.jpg)
+![](/assets/images/iot/thingsboard/thingsboard-device-list-and-status-jump/9973efb1ba80d1a5998892a38b6f5c87.jpg)
 
 点击地图面板的编辑图标：
 

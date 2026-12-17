@@ -44,7 +44,6 @@ protected AbstractNestablePropertyAccessor(Object object) {
     setWrappedInstance(object);
 }
 
-
 ```
 
 ---

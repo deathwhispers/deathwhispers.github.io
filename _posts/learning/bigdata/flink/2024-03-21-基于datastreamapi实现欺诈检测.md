@@ -424,7 +424,6 @@ Collector<Alert> collector) throws Exception {
     }
 }
 
-
 ```
 
 Scala
@@ -557,7 +556,6 @@ public void onTimer(long timestamp, OnTimerContext ctx, Collector<Alert> out) {
     flagState.clear();
 }
 
-
 ```
 
 Scala
@@ -587,7 +585,6 @@ private void cleanUp(Context ctx) throws Exception {
     timerState.clear();
     flagState.clear();
 }
-
 
 ```
 

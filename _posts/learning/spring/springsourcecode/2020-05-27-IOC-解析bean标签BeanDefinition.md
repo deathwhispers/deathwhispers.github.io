@@ -93,7 +93,6 @@ String getResourceDescription();
 @Nullable
 BeanDefinition getOriginatingBeanDefinition();
 
-
 ```
 
 虽然接口方法比较多，但是是不是一下子和我们平时使用  标签的属性，能够对应上落。
@@ -194,7 +193,6 @@ ClassLoader classLoader) throws ClassNotFoundException {
         return bd;
     }
 
-
 ```
 
 - 该方法主要是，创建 GenericBeanDefinition 对象，并设置 `parentName`、`className`、`beanClass` 属性。
@@ -272,7 +270,6 @@ if (ele.hasAttribute(FACTORY_BEAN_ATTRIBUTE)) {
 }
 return bd;
 }
-
 
 ```
 

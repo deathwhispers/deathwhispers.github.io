@@ -221,7 +221,6 @@ consumerUrl
 Registry#subscribe(url, NotifyListener)
 方法，向注册中心，发起订阅。
 
-
 服务消费者，再引用服务时，会创建 RegistryDirectory 对象，并发起**1）服务提供者 + 2）路由规则 + 3）配置规则**的数据订阅。如下图：
 
 ![doRefer流程](/assets/images/learning/dubbo/dubbo-cluster-fault-tolerance-directory-impl/b84a2bb52e510e78cb88f33e8019e3a7.png)

@@ -30,7 +30,6 @@ public static void main(String[] args) {
     }
 }
 
-
 ```
 
 ### 分析
@@ -83,7 +82,6 @@ public static void main(String[] args) {
         System.out.println(random.nextInt(10));
     }
 }
-
 
 ```
 

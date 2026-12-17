@@ -132,7 +132,6 @@ Object factoryBean, final Method factoryMethod, Object... args) {
             }
         }
 
-
 ```
 
 ② 如果是构造方法实例化，则是先判断是否有 MethodOverrides，如果没有则是直接使用反射，如果有则就需要 CGLIB 实例化对象。如下：
@@ -192,7 +191,6 @@ String beanName, BeanFactory owner) {
                         return instantiateWithMethodInjection(bd, beanName, owner, ctor, args);
                     }
                 }
-
 
 ```
 
@@ -282,7 +280,6 @@ Constructor<?> ctor, Object... args) {
 );
 return instance;
 }
-
 
 ```
 

@@ -129,7 +129,6 @@ storm-core
     }
 }
 
-
 ```
 
 产生的模拟数据格式如下：
@@ -184,7 +183,6 @@ public class DataToHdfsApp
         }
     }
 }
-
 
 ```
 
@@ -267,7 +265,6 @@ hadoop fs -tail -f /strom-hdfs/文件名
     }
 }
 
-
 ```
 
 产生的模拟数据格式如下：
@@ -309,7 +306,6 @@ Hadoop  Spark   HBase   Storm
     }
 }
 
-
 ```
 
 ### 2.5 CountBolt
@@ -340,7 +336,6 @@ Hadoop  Spark   HBase   Storm
         declarer.declare(new Fields("word", "count")) ;
     }
 }
-
 
 ```
 
@@ -385,7 +380,6 @@ Hadoop  Spark   HBase   Storm
         }
     }
 }
-
 
 ```
 

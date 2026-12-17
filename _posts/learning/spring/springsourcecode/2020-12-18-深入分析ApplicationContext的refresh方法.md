@@ -294,7 +294,6 @@ void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) {
     this.servletConfig);
 }
 
-
 ```
 
 10. 添加 `<font style="color:rgb(51, 51, 51);">ServletContextAwareProcessor</font><font style="color:rgb(51, 51, 51);">BeanFactory</font><font style="color:rgb(51, 51, 51);">processor</font><font style="color:rgb(51, 51, 51);">BeanPostProcessor</font><font style="color:rgb(51, 51, 51);">ServletContext</font><font style="color:rgb(51, 51, 51);">ServletContextAware</font><font style="color:rgb(51, 51, 51);">bean</font>`
@@ -629,6 +628,5 @@ void finishRefresh() {
     final event.    publishEvent(new ContextRefreshedEvent(this)); // Participate in LiveBeansView MBean,
     if active.    LiveBeansView.registerApplicationContext(this);
 }
-
 
 ```

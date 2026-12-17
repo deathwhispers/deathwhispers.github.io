@@ -102,7 +102,6 @@ RedisLookupBolt、RedisStoreBolt、RedisFilterBolt 均继承自 AbstractRedisBol
     }
 }
 
-
 ```
 
 产生的模拟数据格式如下：
@@ -144,7 +143,6 @@ Hadoop  Spark   HBase   Storm
     }
 }
 
-
 ```
 
 ### 2.5 CountBolt
@@ -176,7 +174,6 @@ Hadoop  Spark   HBase   Storm
     }
 }
 
-
 ```
 
 ### 2.6 WordCountStoreMapper
@@ -205,7 +202,6 @@ Hadoop  Spark   HBase   Storm
         return tuple.getStringByField("count") ;
     }
 }
-
 
 ```
 
@@ -248,7 +244,6 @@ Hadoop  Spark   HBase   Storm
         }
     }
 }
-
 
 ```
 
@@ -299,7 +294,6 @@ public abstract class AbstractRedisBolt extends BaseTickTupleAwareRichBolt
     }
     .......
 }
-
 
 ```
 
@@ -394,7 +388,6 @@ public class RedisStoreBolt extends AbstractRedisBolt
     .........
 }
 
-
 ```
 
 ### 3.3 JedisCommands
@@ -429,7 +422,6 @@ public class RedisDataTypeDescription implements Serializable
     }
     ......
 }
-
 
 ```
 
@@ -479,7 +471,6 @@ class WordCountRedisLookupMapper implements RedisLookupMapper
         return null ;
     }
 }
-
 
 ```
 
@@ -565,7 +556,6 @@ redis>
     }
 }
 
-
 ```
 
 ### 4.4 CustomRedisCountApp
@@ -605,7 +595,6 @@ redis>
         }
     }
 }
-
 
 ```
 

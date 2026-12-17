@@ -62,7 +62,7 @@ Spark Streaming 是 Spark 的一个子模块，用于快速构建可扩展，高
 
 Spark Streaming 提供称为离散流 (DStream) 的高级抽象，用于表示连续的数据流。 DStream 可以从来自 Kafka，Flume 和 Kinesis 等数据源的输入数据流创建，也可以由其他 DStream 转化而来。**在内部，DStream 表示为一系列 RDD**。
 
-![DStream 与 RDD 关系](/assets/images/learning/bigdata/sparkstreaming/spark-streaming-and-stream-processing/97be2fa2f5183fc8eaab940195fbc0f0.png)
+![DStream 与 RDD 关系](/assets/images/learning/bigdata/flink/flink-core-concepts-overview/97be2fa2f5183fc8eaab940195fbc0f0.png)
 
 ### 2.3 Spark & Storm & Flink
 

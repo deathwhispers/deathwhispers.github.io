@@ -119,7 +119,6 @@ public class YoungMan {
     }
 }
 
-
 ```
 
 相比于构造器注入，setter 方式注入会显得比较宽松灵活些，它可以在任何时候进行注入（当然是在使用依赖对象之前），这就好比你可以先把自己想要的妹子想好了，然后再跟婚介公司打招呼，你可以要林志玲款式的，赵丽颖款式的，甚至凤姐哪款的，随意性较强。
@@ -154,7 +153,7 @@ public class YoungMan {
 
 `org.springframework.core.io.Resource`，对资源的抽象。它的每一个实现类都代表了一种资源的访问策略，如 `ClassPathResource`、`RLResource`、`FileSystemResource` 等。
 
-![Resource类图](/assets/images/learning/spring/springsourcecode/ioc-deep-dive-into-spring-ioc/143162657d5f8c7cb7712d0996bf2a38.jpeg)
+![Resource类图](/assets/images/learning/spring/springsourcecode/ioc-spring-unified-resource-loading-strategy/143162657d5f8c7cb7712d0996bf2a38.jpeg)
 
 Resource 类图
 
@@ -162,7 +161,7 @@ Resource 类图
 
 有了资源，就应该有资源加载，Spring 利用 org.springframework.core.io.ResourceLoader 来进行统一资源加载，类图如下：
 
-![ResourceLoader类图](/assets/images/learning/spring/springsourcecode/ioc-deep-dive-into-spring-ioc/2446cc9fba90605b691ea250cf340ebb.png)
+![ResourceLoader类图](/assets/images/learning/spring/springsourcecode/ioc-spring-unified-resource-loading-strategy/2446cc9fba90605b691ea250cf340ebb.png)
 
 ResourceLoader 类图
 

@@ -297,7 +297,6 @@ public ReferenceAnnotationBeanPostProcessor referenceAnnotationBeanPostProcessor
     return new ReferenceAnnotationBeanPostProcessor();
 }
 
-
 `````
 
 - 后续，ReferenceAnnotationBeanPostProcessor 会扫描 Dubbo
@@ -317,7 +316,6 @@ public ReferenceAnnotationBeanPostProcessor referenceAnnotationBeanPostProcessor
 public RelaxedDubboConfigBinder relaxedDubboConfigBinder() {
     return new RelaxedDubboConfigBinder();
 }
-
 
 `````
 
@@ -430,7 +428,6 @@ public <C extends AbstractConfig> void bind(String prefix, C dubboConfig) {
     binder.bind(prefix, bindable, bindHandler);
 }
 
-
 `````
 
 - AbstractDubboConfigBinder 属于 Dubbo 项目本身，所以本文就不解析逻。
@@ -524,7 +521,6 @@ public void postProcessEnvironment(ConfigurableEnvironment environment, SpringAp
         addOrReplace(propertySources, defaultProperties);
     }
 }
-
 
 ``````
 
@@ -871,7 +867,6 @@ public boolean supportsSourceType(Class<?> sourceType) {
     return true;
 }
 
-
 ``````
 
 - 全部返回
@@ -890,7 +885,6 @@ public void onApplicationEvent(ApplicationEvent event) {
         onContextClosedEvent((ContextClosedEvent) event); // <2>
     }
 }
-
 
 ``````
 
@@ -988,7 +982,6 @@ protected void onContextClosedEvent(ContextClosedEvent event) {
     shutdown();
 }
 
-
 ``````
 
 - <1>
@@ -1028,7 +1021,6 @@ private void shutdown() {
         executorService.shutdown();
     }
 }
-
 
 ``````
 
@@ -1257,7 +1249,6 @@ public class DubboHealthIndicatorProperties {
         // ... 省略 setting/getting 方法
     }
 }
-
 
 ``````
 
@@ -1507,7 +1498,6 @@ public void setEnvironment(Environment environment) {
     }
 }
 
-
 ``````
 
 ### 5.6.2 resolveBeanMetadata
@@ -1566,7 +1556,6 @@ protected Map<String, ServiceBean> getServiceBeansMap() {
     return BeanFactoryUtils.beansOfTypeIncludingAncestors(applicationContext, ServiceBean.class);
 }
 
-
 ``````
 
 ### 5.6.4 getProtocolConfigsBeanMap
@@ -1579,7 +1568,6 @@ protected Map<String, ProtocolConfig> getProtocolConfigsBeanMap() {
     return BeanFactoryUtils.beansOfTypeIncludingAncestors(applicationContext, ProtocolConfig.class);
 }
 
-
 ``````
 
 ### 5.6.5 getReferenceAnnotationBeanPostProcessor
@@ -1591,7 +1579,6 @@ protected Map<String, ProtocolConfig> getProtocolConfigsBeanMap() {
 protected ReferenceAnnotationBeanPostProcessor getReferenceAnnotationBeanPostProcessor() {
     return applicationContext.getBean(ReferenceAnnotationBeanPostProcessor.BEAN_NAME, ReferenceAnnotationBeanPostProcessor.class);
 }
-
 
 ``````
 

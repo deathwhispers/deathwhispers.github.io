@@ -313,7 +313,6 @@ protected ConfigurableEnvironment createEnvironment() {
     return new StandardEnvironment();
 }
 
-
 ```
 
 - `StandardEnvironment` 是一个适用于非 WEB 应用的 Environment。
@@ -409,7 +408,6 @@ public void afterPropertiesSet() {
     }
 }
 
-
 ```
 
 - 执行**该方法将在下篇文章进行详细分析说明**
@@ -430,7 +428,6 @@ public void setBeanName(String name) {
     }
 }
 
-
 ```
 
 # **4. 小结**
@@ -445,6 +442,6 @@ public void setBeanName(String name) {
 
 最后我们再来领略下图的风采：
 
-![ClassPathXmlApplicationContext类图](assets/images/learning/spring/springsourcecode/2020-05-22-applicationcontext-interface-architecture-analysis/dde0bf4ae9014ec73c80f4c45045850a.jpeg)
+![ClassPathXmlApplicationContext类图](/assets/images/learning/spring/springsourcecode/applicationcontext-interface-architecture-analysis/dde0bf4ae9014ec73c80f4c45045850a.jpeg)
 
 ClassPathXmlApplicationContext 的类图

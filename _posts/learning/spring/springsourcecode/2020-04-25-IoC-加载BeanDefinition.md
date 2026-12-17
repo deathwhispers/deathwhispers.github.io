@@ -77,7 +77,6 @@ public int loadBeanDefinitions(Resource resource) throws BeanDefinitionStoreExce
     return loadBeanDefinitions(new EncodedResource(resource));
 }
 
-
 ```
 
 - 从指定的 xml 文件加载 Bean Definition ，这里会先对 Resource 资源封装成
@@ -219,7 +218,6 @@ protected int doLoadBeanDefinitions(InputSource inputSource, Resource resource)t
 protected Document doLoadDocument(InputSource inputSource, Resource resource) throws Exception {
     return this.documentLoader.loadDocument(inputSource, getEntityResolver(), this.errorHandler,                                            getValidationModeForResource(resource), isNamespaceAware());
 }
-
 
 ```
 

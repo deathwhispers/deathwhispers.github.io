@@ -80,7 +80,6 @@ protected BeanDefinitionDocumentReader createBeanDefinitionDocumentReader() {
     return BeanUtils.instantiateClass(this.documentReaderClass);
 }
 
-
 ```
 
 - documentReaderClass
@@ -223,7 +222,6 @@ protected void preProcessXml(Element root) {
 protected void postProcessXml(Element root) {
 }
 
-
 ```
 
 ### 2.1.1 parseBeanDefinitions
@@ -321,7 +319,6 @@ to pass over to the document reader. */
 public XmlReaderContext createReaderContext(Resource resource) {
     return new XmlReaderContext(resource, this.problemReporter, this.eventListener,                            this.sourceExtractor, this, getNamespaceHandlerResolver());
 }
-
 
 ```
 

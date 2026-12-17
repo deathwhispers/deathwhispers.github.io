@@ -151,6 +151,6 @@ PF4J 是一个 Java 的插件框架，为第三方提供应用扩展的渠道。
 
 # 666. 彩蛋
 
-![知识星球](/assets/images/learning/dubbo/dubbo-filter-classloader/96ca62e95e06bbe2fa74153d2158bc13.png)
+![知识星球](/assets/images/learning/dubbo/dubbo-invocation-generic-implementation/96ca62e95e06bbe2fa74153d2158bc13.png)
 
 过滤器的小火车，开起来落。

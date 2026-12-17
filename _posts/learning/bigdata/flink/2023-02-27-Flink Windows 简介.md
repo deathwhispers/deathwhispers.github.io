@@ -48,7 +48,6 @@ streamSource.flatMap(new FlatMapFunction<String, Tuple2<String, Long>>()
 ).keyBy(0).timeWindow(Time.seconds(3)).sum(1).print() ;
 //每隔3秒统计一次每个单词出现的数量env.execute("Flink Streaming") ;
 
-
 ```
 
 测试结果如下：

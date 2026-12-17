@@ -166,7 +166,6 @@ public class WordCountMapper extends Mapper<LongWritable, Text, Text, IntWritabl
     }
 }
 
-
 ```
 
 WordCountMapper 对应下图的 Mapping 操作：
@@ -231,7 +230,6 @@ public class WordCountReducer extends Reducer<Text, IntWritable, Text, IntWritab
         context.write(key, new IntWritable(count));
     }
 }
-
 
 ```
 
@@ -380,7 +378,6 @@ public class HashPartitioner<K, V> extends Partitioner<K, V> {
     }
 }
 
-
 ```
 
 ### 6.2 自定义Partitioner
@@ -393,7 +390,6 @@ public class CustomPartitioner extends Partitioner<Text, IntWritable> {
         return WordCountDataUtils.WORD_LIST.indexOf(text.toString());
     }
 }
-
 
 ```
 

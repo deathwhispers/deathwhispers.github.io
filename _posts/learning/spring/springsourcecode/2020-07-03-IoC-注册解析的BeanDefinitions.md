@@ -71,7 +71,6 @@ BeanDefinitionStoreException {
     }
 }
 
-
 ```
 
 - 首先，通过 beanName 注册 BeanDefinition 。详细解析，见 [2.1 通过 beanName 注册](http://svip.iocoder.cn/Spring/IoC-register-BeanDefinitions-really/#) 。

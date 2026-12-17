@@ -209,7 +209,6 @@ public class MediatorPatternDemo {
     }
 }
 
-
 ```
 
 ### 5.3. Python 示例

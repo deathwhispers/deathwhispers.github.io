@@ -312,6 +312,6 @@ RpcContext.getContext().setAttachment("key1", RpcContext.getContext().get("key2"
 
 # 666. 彩蛋
 
-![知识星球](/assets/images/learning/dubbo/dubbo-filter-context/96ca62e95e06bbe2fa74153d2158bc13.png)
+![知识星球](/assets/images/learning/dubbo/dubbo-invocation-generic-implementation/96ca62e95e06bbe2fa74153d2158bc13.png)
 
 美滋滋，梳理干净了。

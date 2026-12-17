@@ -558,6 +558,6 @@ public void register(URL registryUrl, URL registedProviderUrl) {
 
 # 666. 彩蛋
 
-![知识星球](/assets/images/learning/dubbo/dubbo-registry-zookeeper/96ca62e95e06bbe2fa74153d2158bc13.png)
+![知识星球](/assets/images/learning/dubbo/dubbo-invocation-generic-implementation/96ca62e95e06bbe2fa74153d2158bc13.png)
 
 嘿嘿，写完 Zookeeper 作为注册中心是否清晰了一些？！

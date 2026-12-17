@@ -62,6 +62,6 @@ public class Demo {
 
 ## 相关阅读
 
-- [Java Lock 接口（整合版）](/posts/java-lock-interface/)
-- [死磕Java并发：深入分析synchronized的实现原理](/posts/concurrent-source-code-synchronized/)
-- [死磕Java并发：深入分析volatile的实现原理](/posts/concurrent-source-code-volatile/)
+- [Java Lock 接口（整合版）](/posts/2019/01/03/java-lock-interface/)
+- [死磕Java并发：深入分析synchronized的实现原理](/posts/2020/01/22/concurrent-source-code-synchronized/)
+- [死磕Java并发：深入分析volatile的实现原理](/posts/2020/02/28/concurrent-source-code-volatile/)

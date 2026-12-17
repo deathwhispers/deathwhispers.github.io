@@ -229,7 +229,6 @@ public void handleMessage(WebSocketSession session, WebSocketMessage<?> message)
     }
 }
 
-
 ```
 
 可以处理3种类型数据。支持TextMessage，BinaryMessage，PongMessage。实现不同方法即可。
@@ -477,7 +476,6 @@ public class 任意类 {
         messagingTemplate.convertAndSend("/topic/subscribeTest", new ServerMessage("服务器主动推的数据"));
     }
 }
-
 
 ```
 

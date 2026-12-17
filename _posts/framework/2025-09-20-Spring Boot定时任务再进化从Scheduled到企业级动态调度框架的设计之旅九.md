@@ -59,7 +59,6 @@ public class JpaTaskStore implements TaskStore
     // ... 实现TaskStore接口的其他方法（findById、deleteById这些）
 }
 
-
 ```
 
 #### 2. 注册成Bean
@@ -190,7 +189,6 @@ public class NacosTaskListener
         // - 状态不一样的就改（比如配置里是RUNNING，当前是STOPPED就启动）
     }
 }
-
 
 ```
 

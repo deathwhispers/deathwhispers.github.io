@@ -89,7 +89,6 @@ Storm 官方对 Kafka 的整合分为两个版本，官方说明文档分别如�
     }
 }
 
-
 ```
 
 产生的模拟数据格式如下：
@@ -142,7 +141,6 @@ Hadoop  Spark   HBase   Storm
         }
     }
 }
-
 
 ```
 
@@ -243,7 +241,6 @@ bin/kafka-topics.sh --create --bootstrap-server hadoop001:9092 --replication-fac
     }
 }
 
-
 ```
 
 ### 3.3 LogConsoleBolt
@@ -275,7 +272,6 @@ bin/kafka-topics.sh --create --bootstrap-server hadoop001:9092 --replication-fac
     }
 }
 
-
 ```
 
 这里从 value 字段中获取 kafka 输出的值数据。
@@ -302,7 +298,6 @@ public class DefaultRecordTranslator<K, V> implements RecordTranslator<K, V>
         return DEFAULT_STREAM ;
     }
 }
-
 
 ```
 

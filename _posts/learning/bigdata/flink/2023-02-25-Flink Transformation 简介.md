@@ -61,7 +61,6 @@ stringDataStream.flatMap(new FlatMapFunction<String, String>()
 ).print() ;
 // 输出每一个独立的单词，为节省排版，这里去掉换行，后文亦同one one one two two third third third four
 
-
 ```
 
 ### 2.3 Filter [DataStream → DataStream]

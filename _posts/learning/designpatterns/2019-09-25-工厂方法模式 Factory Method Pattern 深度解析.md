@@ -120,7 +120,6 @@ public class FactoryMethodDemo {
     }
 }
 
-
 ```
 
 ## 4\. 模式优点与缺点

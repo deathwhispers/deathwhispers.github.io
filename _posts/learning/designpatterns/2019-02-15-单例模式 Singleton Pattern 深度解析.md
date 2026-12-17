@@ -152,7 +152,6 @@ public enum SingletonEnum {
 }
 // 使用方式：SingletonEnum.INSTANCE.whateverMethod();
 
-
 ```
 
 ## 4\. C++ 与 Python 实现

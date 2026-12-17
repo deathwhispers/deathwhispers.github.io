@@ -101,7 +101,7 @@ java BeanPostProcessorTest beanPostProcessorTest = new BeanPostProcessorTest(); 
 
 运行结果：
 
-![添加BeanPostProcessor后运行结果](assets/images/learning/spring/springsourcecode/2020-05-22-ioc-deep-dive-into-bean-post-processor/162fab73d857b39db8e6198d5182c5d1.png)
+![添加BeanPostProcessor后运行结果](/assets/images/learning/spring/springsourcecode/ioc-deep-dive-into-bean-post-processor/162fab73d857b39db8e6198d5182c5d1.png)
 
 其实还有一种更加简单的方法，这个我们后面再说，先看 BeanPostProcessor 的原理。
 
@@ -127,7 +127,7 @@ BeanPostProcessor 可以理解为是 Spring 的一个工厂钩子（其实 Sprin
 
 代码层次上面已经贴出来，这里再贴一次：
 
-![applyBeanPostProcessors方法源码](assets/images/learning/spring/springsourcecode/2020-05-22-ioc-deep-dive-into-bean-post-processor/8d2ae41f84bfb1928845428dae1b26c1.png)
+![applyBeanPostProcessors方法源码](/assets/images/learning/spring/springsourcecode/ioc-deep-dive-into-bean-post-processor/8d2ae41f84bfb1928845428dae1b26c1.png)
 
 201808221006
 

@@ -72,7 +72,6 @@ BeanDefinition bd) {
     }
 }
 
-
 ```
 
 遍历所有子元素，如果为 constructor-arg 标签，则调用 #parseConstructorArgElement(Element ele, BeanDefinition bd) 方法，进行解析。
@@ -142,7 +141,6 @@ BeanDefinition bd) {
                 }
             }
         }
-
 
 ```
 
@@ -272,7 +270,6 @@ String defaultValueType) {
                                 }
                             }
 
-
 ```
 
 上面对各个子类进行分类处理，详细情况，如果各位有兴趣，可以移步源码进行深一步的探究。本文，暂时不做深入分析。
@@ -302,7 +299,6 @@ public void parsePropertyElements(Element beanEle, BeanDefinition bd) {
         Node node = nl.item(i);
         if (isCandidateElement(node) && nodeNameEquals(node, PROPERTY_ELEMENT)) {
             // property 标签            parsePropertyElement((Element) node, bd);        }    }}
-
 
 ```
 

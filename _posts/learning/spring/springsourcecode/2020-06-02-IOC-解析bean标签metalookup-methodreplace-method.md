@@ -75,7 +75,6 @@ void addMetadataAttribute(BeanMetadataAttribute attribute) {
     super.setAttribute(attribute.getName(), attribute);
 }
 
-
 ```
 
 - 委托 AttributeAccessorSupport 实现，如下：
@@ -98,7 +97,6 @@ Object value) {
     }
 }
 
-
 ```
 
 org.springframework.core.AttributeAccessorSupport ，是接口 AttributeAccessor 的实现者。 AttributeAccessor 接口定义了与其他对象的元数据进行连接和访问的约定，可以通过该接口对属性进行获取、设置、删除操作。
@@ -118,7 +116,6 @@ public Object getAttribute(String name) {
     Assert.notNull(name, "Name must not be null");
     return this.attributes.get(name);
 }
-
 
 ```
 
@@ -230,7 +227,6 @@ public static void main(String[] args) {
     Method method = (Method) context.getBean("method");
     method.display();
 }
-
 
 ```
 

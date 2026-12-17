@@ -103,7 +103,6 @@ public class CustomIterator implements Iterator<Integer>, Serializable
     }
 }
 
-
 ```
 
 **5. fromParallelCollection(SplittableIterator, Class)**：方法接收两个参数，第二个参数用于定义输出元素的类型，第一个参数 SplittableIterator 是迭代器的抽象基类，它用于将原始迭代器的值拆分到多个不相交的迭代器中。
@@ -152,7 +151,6 @@ env.addSource(new SourceFunction<Long>()
 }
 ).print() ;
 env.execute() ;
-
 
 ```
 

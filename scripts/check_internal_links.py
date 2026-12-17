@@ -51,6 +51,12 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     return fm
 
 
+def jekyll_slugify(text: str) -> str:
+    """与 Jekyll Utils.slugify 默认模式保持一致的 slug 归一化。"""
+    slug = re.sub(r"[\W_]+", "-", text.lower(), flags=re.UNICODE)
+    return slug.strip("-")
+
+
 def build_permalink_index(root: Path) -> dict[str, set[str]]:
     """建立 slug -> 日期前缀集合，用于校验 /posts/... 永久链接。"""
     index: dict[str, set[str]] = {}
@@ -65,6 +71,13 @@ def build_permalink_index(root: Path) -> dict[str, set[str]]:
         fm = parse_frontmatter(text)
         slug = fm.get("slug")
         date = fm.get("date", "")
+        if not slug:
+            match = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)$", md.stem)
+            if not match:
+                continue
+            if not date:
+                date = match.group(1)
+            slug = jekyll_slugify(match.group(2))
         if slug:
             index.setdefault(slug, set()).add(date[:10])
     return index
@@ -100,8 +113,33 @@ def resolve_target(md_file: Path, target: str, root: Path) -> Path | None:
 def check_file(path: Path, root: Path, permalink_index: dict[str, set[str]]) -> list[str]:
     issues: list[str] = []
     content = path.read_text(encoding="utf-8")
+    fence_char: str | None = None
+    fence_len = 0
+    inline_code_re = re.compile(r"(`+)(.+?)\1")
+
     for line_no, line in enumerate(content.splitlines(), start=1):
+        fence = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if fence_char is not None:
+            closing = re.match(
+                rf"^\s*{re.escape(fence_char)}{{{fence_len},}}\s*$", line
+            )
+            if closing:
+                fence_char = None
+                fence_len = 0
+            continue
+        if fence:
+            fence_char = fence.group(1)[0]
+            fence_len = len(fence.group(1))
+            continue
+
+        code_spans = [(m.start(), m.end()) for m in inline_code_re.finditer(line)]
+
+        def in_inline_code(pos: int) -> bool:
+            return any(start <= pos < end for start, end in code_spans)
+
         for match in LINK_RE.finditer(line):
+            if in_inline_code(match.start()):
+                continue
             raw = match.group(1) or match.group(2)
             target = strip_title_part(raw)
 

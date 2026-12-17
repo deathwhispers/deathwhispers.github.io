@@ -98,7 +98,7 @@ public interface Compiler {
 - `@SPI("javassist")` 注解，使用 Dubbo SPI 机制，默认拓展为 Javassist。
 - `code` 参数，Java 代码字符串。如下是 ProxyFactory$Adaptive 的自适应拓展的代码实现的字符串生成**例子**：
 
-![自适应拓展的代码实现的字符串生成例子](/assets/images/learning/dubbo/dubbo-compiler-javassist/c73cb291227ae3a3c7e5d0b0f8e6f5b6.png)
+![自适应拓展的代码实现的字符串生成例子](/assets/images/learning/dubbo/dubbo-extension-spi/c73cb291227ae3a3c7e5d0b0f8e6f5b6.png)
 
 # 3. AdaptiveCompiler
 
@@ -211,7 +211,7 @@ public abstract class AbstractCompiler implements Compiler {
             } catch (RuntimeException t) {
                 throw t;
             } catch (Throwable t) {
-                throw new IllegalStateException("Failed to compile class, cause: " + t.getMessage() 
+                throw new IllegalStateException("Failed to compile class, cause: " + t.getMessage()
                     + ", class: " + className + ", code: \n" + code + "\n, stack: " + ClassUtils.toString(t));
             }
         }
@@ -389,7 +389,7 @@ public class JavassistCompiler extends AbstractCompiler {
 
 # 666. 彩蛋
 
-![知识星球](/assets/images/learning/dubbo/dubbo-compiler-javassist/96ca62e95e06bbe2fa74153d2158bc13.png)
+![知识星球](/assets/images/learning/dubbo/dubbo-invocation-generic-implementation/96ca62e95e06bbe2fa74153d2158bc13.png)
 
 今天状态略差。
 

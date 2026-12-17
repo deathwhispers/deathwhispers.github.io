@@ -139,7 +139,6 @@ public class HelloMessageService implements MessageService {
     }
 }
 
-
 ```
 
 HiMessageService.java
@@ -153,7 +152,6 @@ public class HiMessageService implements MessageService {
         return "Hi from HiMessageService!";
     }
 }
-
 
 ```
 
@@ -314,7 +312,6 @@ public class HelloMessageService implements MessageService {
     }
 }
 
-
 ```
 
 HiMessageService.java
@@ -328,7 +325,6 @@ public class HiMessageService implements MessageService {
         return "Hi from HiMessageService!";
     }
 }
-
 
 ```
 
@@ -408,7 +404,6 @@ public class DemoApplication {
     }
 }
 
-
 ```
 
 运行结果：
@@ -461,7 +456,6 @@ public class HelloMessageService implements MessageService {
     }
 }
 
-
 ```
 
 HiMessageService.java
@@ -475,7 +469,6 @@ public class HiMessageService implements MessageService {
         return "Hi from HiMessageService!";
     }
 }
-
 
 ```
 
@@ -684,7 +677,6 @@ public class SmsService implements MessageService {
     }
 }
 
-
 ```
 
 **Email 服务实现**：
@@ -700,7 +692,6 @@ public class EmailService implements MessageService {
         System.out.println("Sending Email: " + message);
     }
 }
-
 
 ```
 
@@ -778,7 +769,6 @@ public class MessageTester {
     }
 }
 
-
 ```
 
 **DemoApplication 主程序**：
@@ -795,7 +785,6 @@ public class DemoApplication {
         SpringApplication.run(DemoApplication.class, args);
     }
 }
-
 
 ```
 

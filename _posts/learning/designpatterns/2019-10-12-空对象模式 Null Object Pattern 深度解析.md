@@ -153,7 +153,6 @@ public class NullPatternDemo {
     }
 }
 
-
 ```
 
 ##### 执行结果：

@@ -27,7 +27,6 @@ public static void main(String[] args) {
     String[] tt = (String[]) list.toArray(new String[0]);
 }
 
-
 ```
 
 这段代码是没问题的，但我们看到String[] tt =(String[]) list.toArray(new String[0]) 中的参数很奇怪，然而去掉这个参数new String[0]却在运行时报错.
@@ -40,7 +39,6 @@ public Object[] toArray() {
     System.arraycopy(elementData, 0, result, 0, size);
     return result;
 }
-
 
 ```
 

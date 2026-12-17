@@ -627,7 +627,7 @@ public class CuratorZookeeperTransporter implements ZookeeperTransporter {
 
 # 666. 彩蛋
 
-![知识星球](/assets/images/learning/dubbo/dubbo-zookeeper-client/96ca62e95e06bbe2fa74153d2158bc13.png)
+![知识星球](/assets/images/learning/dubbo/dubbo-invocation-generic-implementation/96ca62e95e06bbe2fa74153d2158bc13.png)
 
 小文一篇。
 

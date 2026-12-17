@@ -82,7 +82,6 @@ public Document loadDocument(InputSource inputSource, EntityResolver entityResol
     Document 对象    return builder.parse(inputSource);
 }
 
-
 ```
 
 - 首先，调用 #
@@ -121,7 +120,6 @@ ParserConfigurationException {
 }
 return factory;
 }
-
 
 ```
 
@@ -247,7 +245,6 @@ this.dtdResolver = dtdResolver;
 this.schemaResolver = schemaResolver;
 }
 
-
 ```
 
 org.springframework.beans.factory.xml.ResourceEntityResolver ：继承自 DelegatingEntityResolver 类，通过 ResourceLoader 来解析实体的引用。代码如下：
@@ -258,7 +255,6 @@ public ResourceEntityResolver(ResourceLoader resourceLoader) {
     super(resourceLoader.getClassLoader());
     this.resourceLoader = resourceLoader;
 }
-
 
 ```
 
@@ -322,7 +318,6 @@ String systemId) throws SAXException, IOException {
     return null;
 }
 
-
 ```
 
 - 如果是 DTD 验证模式，则使用 BeansDtdResolver 来进行解析
@@ -373,7 +368,6 @@ String systemId) throws IOException {
     default behavior -> download from website or wherever.    return null;
 }
 
-
 ```
 
 从上面的代码中，我们可以看到，加载 DTD 类型的 BeansDtdResolver#resolveEntity(…) 过程，只是对 systemId 进行了简单的校验（从最后一个 / 开始，内容中是否包含 spring-beans），然后构造一个 InputSource 对象，并设置 publicId、systemId 属性，然后返回。
@@ -421,7 +415,6 @@ String systemId) throws IOException {
     }
     return null;
 }
-
 
 ```
 
@@ -520,7 +513,6 @@ String systemId) throws SAXException, IOException {
     }
     return source;
 }
-
 
 ```
 
