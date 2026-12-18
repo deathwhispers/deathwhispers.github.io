@@ -52,8 +52,6 @@ RateLimiter 的实现。相比
 
 在 Redisson 中，提供了四个 RateLimiter 相关的接口，如下图：
 
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-rate-limiter/1698037830968-efe7a23f-21d5-4439-b8e9-2b7b0146d21e.jpg)
-
 RateLimiter 接口
 
 - [org.redisson.api.RRateLimiterAsync](https://github.com/YunaiV/redisson/blob/master/redisson/src/main/java/org/redisson/api/RRateLimiterAsync.java)

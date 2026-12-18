@@ -48,13 +48,10 @@ bridge 模式是 Docker 默认的网络设置，此模式会为每一个容器�
 
 当 Docker server 启动时，会在主机上创建一个名为 docker0 的虚拟网桥，此主机上启动的 Docker 容器会连接到这个虚拟网桥上。虚拟网桥的工作方式和物理交换机类似，这样主机上的所有容器就通过交换机连在了一个二层网络中。接下来就要为容器分配 IP 了，Docker 会从[RFC1918](http://tools.ietf.org/html/rfc1918)所定义的私有 IP 网段中，选择一个和宿主机不同的 IP 地址和子网分配给 docker0，连接到 docker0 的容器就从这个子网中选择一个未占用的 IP 使用。如一般 Docker 会使用 172.17.0.0/16 这个网段，并将 172.17.42.1/16 分配给 docker0 网桥（在主机上使用 ifconfig 命令是可以看到 docker0 的，可以认为它是网桥的管理接口，在宿主机上作为一块虚拟网卡使用）。单机环境下的网络拓扑如下，主机地址为 10.10.101.105/24。
 
-![Docker bridge 模式网络拓扑图](../../../Program%20Files/Typora/assets/Untitled/dadb1978cc8539adbd8eb730833000bb.png)
-
 Docker 完成以上网络配置的过程大致是这样的：
 
 1. 在主机上创建一对虚拟网卡 veth pair 设备。veth 设备总是成对出现的，它们组成了一个数据的通道，数据从一个设备进入，就会从另一个设备出来。因此，veth 设备常用来连接两个网络设备。
 2. Docker 将 veth pair 设备的一端放在新创建的容器中，并命名为 eth0。另一端放在主机中，以 veth65f9 这样类似的名字命名，并将这个网络设备加入到 docker0 网桥中，可以通过 brctl show 命令查看。
-![brctl show 命令输出](../../../Program%20Files/Typora/assets/Untitled/ffbd28216bc41412976bdc448450b77f.png)
 3. 从 docker0 子网中分配一个 IP 给容器使用，并设置 docker0 的 IP 地址为容器的默认网关。
 
 网络拓扑介绍完后，接着介绍一下 bridge 模式下容器是如何通信的。
@@ -218,8 +215,6 @@ ip addr add 10.10.101.106/24 dev ovs0; \
 ```
 
 完成上面的步骤后，主机 A 上的 test1 和主机 B 上的 test3 容器就划分到了一个 VLAN 中，并且与主机 A 上的 test2 和主机 B 上的 test4 隔离（主机 eth0 网卡需要设置为混杂模式，连接主机的交换机端口应设置为 trunk 模式，即允许 VLAN 100 和 VLAN 200 的包通过）。拓扑图如下所示（省去了 Docker 默认的 eth0 网卡和主机上的 docker0 网桥）：
-
-![多主机 Docker 容器 VLAN 划分拓扑图](../../../Program%20Files/Typora/assets/Untitled/09970e980fbfe1d060a9c1570775d989.png)
 
 除此之外，pipework 还支持使用macvlan 设备、设置网卡MAC 地址等功能。不过，pipework 有一个缺陷，就是配置的容器在关掉重启后，之前的设置会丢失。
 

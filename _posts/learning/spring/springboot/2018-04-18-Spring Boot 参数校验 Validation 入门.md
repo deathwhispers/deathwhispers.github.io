@@ -187,7 +187,7 @@ Bean Validation 提供的 @Valid 注解，因为没有分组校验的属性，�
 
 在 [cn.iocoder.springboot.lab22.validation.dto](https://github.com/YunaiV/SpringBoot-Labs/tree/master/lab-22/lab-22-validation-01/src/main/java/cn/iocoder/springboot/lab22/validation/dto) 包路径下，创建 [UserAddDTO](https://github.com/YunaiV/SpringBoot-Labs/tree/master/lab-22/lab-22-validation-01/src/main/java/cn/iocoder/springboot/lab22/validation/dto/UserAddDTO.java) 类，为用户添加 DTO 类。代码如下：
 
-// UserAddDTO.java public class UserAddDTO { /** * 账号 */ @NotEmpty(message = "登录账号不能为空") @Length(min = 5, max = 16, message = "账号长度为 5-16 位") @Pattern(regexp = "[1](about:blank#fn1)+$", message = "账号格式为数字以及字母") private String username; /** * 密码 */ @NotEmpty(message = "密码不能为空") @Length(min = 4, max = 16, message = "密码长度为 4-16 位") private String password; // … 省略 setting/getting 方法 }
+// UserAddDTO.java public class UserAddDTO { /** * 账号 */ @NotEmpty(message = "登录账号不能为空") @Length(min = 5, max = 16, message = "账号长度为 5-16 位") @Pattern(regexp = "[1](#fn1)+$", message = "账号格式为数字以及字母") private String username; /** * 密码 */ @NotEmpty(message = "密码不能为空") @Length(min = 4, max = 16, message = "密码长度为 4-16 位") private String password; // … 省略 setting/getting 方法 }
 
 每个字段上的约束注解，胖友仔细瞅瞅。
 
@@ -545,4 +545,4 @@ UserUpdateDTO.id.NotNull=ユーザー番号は空にできません
 
 ---
 
-1. A-Za-z0-9[↩︎](about:blank#fnref1)
+1. A-Za-z0-9[↩︎](#fnref1)

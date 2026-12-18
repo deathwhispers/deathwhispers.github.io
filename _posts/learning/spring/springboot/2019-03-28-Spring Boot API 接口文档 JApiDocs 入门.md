@@ -44,7 +44,6 @@ public class TestJApiDocs {
     }
 }
 
-
 ```
 
 稍后，我们执行 #main(…) 方法，就可以使用 JApiDocs 生成**接口文档**。

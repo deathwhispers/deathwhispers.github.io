@@ -104,7 +104,7 @@ Orca 的主界面可以分成四个区域：
 - **主编辑区**：可拆分为多个分屏，任意组合不同类型的标签页。
 - **底部状态栏**：显示 Agent 运行状态、更新提示、资源占用等。
 
-![Orca 主界面：左侧 Worktree 列表，中间 Agent 终端，右侧编辑器与文件树](../../assets/images/ai/orca-getting-started/01-workspace-overview.jpg)
+![Orca 主界面：左侧 Worktree 列表，中间 Agent 终端，右侧编辑器与文件树](/assets/images/ai/orca-getting-started/01-workspace-overview.jpg)
 
 几个重要的界面行为：
 
@@ -113,7 +113,7 @@ Orca 的主界面可以分成四个区域：
 - **状态一眼可见**。Agent 标签会显示「运行中、等待输入、已完成、已完成未读」等状态；侧边栏也会用状态点提示哪个工作区需要你。
 - **通知集中在顶部铃铛**。点击铃铛可以看到所有 Worktree 的未读通知，选中后直接跳到对应窗格。macOS 的 Dock 图标也会显示未读数。
 
-![分屏可以任意组合：终端、浏览器、编辑器与 diff 并排](../../assets/images/ai/orca-getting-started/02-split-panes.webp)
+![分屏可以任意组合：终端、浏览器、编辑器与 diff 并排](/assets/images/ai/orca-getting-started/02-split-panes.webp)
 
 ## 4. 第一个工作区：从仓库到 Agent
 
@@ -136,11 +136,11 @@ Orca 的核心流程可以概括为：**添加仓库 → 创建 Worktree → 选
 
 任务名可以自己填，例如 `fix-login-race`；留空时 Orca 会随机生成一个海洋生物名字。创建过程在后台进行，对话框会立即关闭，侧边栏出现进度行，你可以继续做别的事，也可以取消或失败重试。
 
-![创建 Worktree 对话框：选择 Project、Run on 和 Agent](../../assets/images/ai/orca-getting-started/03-create-worktree.png)
+![创建 Worktree 对话框：选择 Project、Run on 和 Agent](/assets/images/ai/orca-getting-started/03-create-worktree.png)
 
 Orca 在它管理的目录里创建真正的 Git worktree，检出独立分支，然后把工作区打开。你在里面执行普通 `git` 命令完全没问题——它就是标准 worktree，不是虚拟文件系统。关联了 GitHub、Linear 或 Jira 的 Issue 后，也可以在 Orca 的任务列表里直接点 **Start workspace from issue** 创建一个工作区。
 
-![从 Issue 启动工作区：任务详情页里的 Start workspace from issue](../../assets/images/ai/orca-getting-started/04-tasks-from-issues.jpg)
+![从 Issue 启动工作区：任务详情页里的 Start workspace from issue](/assets/images/ai/orca-getting-started/04-tasks-from-issues.jpg)
 
 ### 4.3 选择 Agent
 
@@ -165,7 +165,7 @@ Orca 会用正确的工作目录启动 Agent，并转发你的订阅凭据。如
 4. 结束后分别打开三个 diff，比较实现思路。
 5. 留下最好的一份，提交并推送；另外两个一键删除，分支也会一并清理。
 
-![侧边栏展示多个 Worktree 及其下属 Agent 的运行状态](../../assets/images/ai/orca-getting-started/05-agent-statuses.jpg)
+![侧边栏展示多个 Worktree 及其下属 Agent 的运行状态](/assets/images/ai/orca-getting-started/05-agent-statuses.jpg)
 
 这正是 Orca 与传统单 Agent 工具最大的体验差异：比较成本很低，选中哪个再深入。
 
@@ -207,7 +207,7 @@ Agent 能不能直接执行命令、改文件，由权限模式决定。在 **Se
 
 Terminal 模式就是 Agent 原生的命令行界面，适合熟悉 CLI 的用户，也方便执行 Agent 不擅长的交互式操作。
 
-![在 Orca 终端中运行 Agent，标签上显示运行状态](../../assets/images/ai/orca-getting-started/06-terminal.jpg)
+![在 Orca 终端中运行 Agent，标签上显示运行状态](/assets/images/ai/orca-getting-started/06-terminal.jpg)
 
 两种模式可以互相转换：
 
@@ -229,7 +229,7 @@ Diff 视图支持：
 - 在 Source Control 面板里暂存文件。
 - `F7` / `Shift-F7` 在改动之间跳转。
 
-![Diff 视图与行内批注：在改动行上添加 Note 并批量发送给 Agent](../../assets/images/ai/orca-getting-started/07-annotate-ai-diff.jpg)
+![Diff 视图与行内批注：在改动行上添加 Note 并批量发送给 Agent](/assets/images/ai/orca-getting-started/07-annotate-ai-diff.jpg)
 
 真正提升审查效率的是 **Annotate AI Diff**：
 
@@ -256,7 +256,7 @@ Diff 视图支持：
 - 浏览器 Profile 可以从 Chrome、Edge、Vivaldi 一键导入 Cookie；Google 账号需要在 Orca 内重新登录。
 - Agent 也能通过 Orca CLI 操作同一个浏览器，页面上会显示 Agent 的 cursor 和活动标记。
 
-![Worktree 内置浏览器，可与 Agent 终端等其他窗格并排分屏](../../assets/images/ai/orca-getting-started/08-browser-panes.jpg)
+![Worktree 内置浏览器，可与 Agent 终端等其他窗格并排分屏](/assets/images/ai/orca-getting-started/08-browser-panes.jpg)
 
 **Design Mode** 是把「看到哪里不对」直接变成「让 Agent 改哪里」的工具：
 
@@ -287,7 +287,7 @@ Orca 有三个互补的导航入口：
 - 按 `Tab` 打开主机/项目过滤菜单，结果可以限定在某个仓库。
 - 搜不到现有 Worktree 时，会提供「创建 Worktree」的选项。
 
-![Cmd-J 打开的 Jump Palette：输入名称快速跳转到 Worktree](../../assets/images/ai/orca-getting-started/09-jump-palette.jpg)
+![Cmd-J 打开的 Jump Palette：输入名称快速跳转到 Worktree](/assets/images/ai/orca-getting-started/09-jump-palette.jpg)
 
 **新标签 omnibox** 把「打开什么」合并成一个输入框：输入文件名打开文件，输入网址打开网页，输入一句话走网页搜索。以 `?` 开头可以强制走搜索，跳过文件和标签匹配。旁边的齿轮可以调整动作顺序、隐藏动作或绑定快捷键。
 
@@ -303,7 +303,7 @@ Orca 的编辑器基于 Monaco（VS Code 同款内核），定位是「编辑器
 - `Cmd-P` 打开文件，`Cmd-Shift-F` 在整个 Worktree 中搜索，`Alt-Z` 切换自动换行，`Cmd-D` 选中下一个相同内容，`Cmd-Click` 跳转定义。
 - 类型检查和 lint 建议放在终端窗格里跑，而不是等编辑器内置。
 
-![Orca 内置 Markdown 编辑器：左侧 Worktree 列表，编辑区带格式工具栏](../../assets/images/ai/orca-getting-started/10-markdown-editor.jpg)
+![Orca 内置 Markdown 编辑器：左侧 Worktree 列表，编辑区带格式工具栏](/assets/images/ai/orca-getting-started/10-markdown-editor.jpg)
 
 ### 9.2 终端
 
@@ -330,7 +330,7 @@ Orca 的编辑器基于 Monaco（VS Code 同款内核），定位是「编辑器
 
 按 `Cmd-,` 打开设置，顶部搜索框可以直接跳到任意选项。新手最值得先看的几页：
 
-![Settings 的 General 页面：工作区目录、浏览器、编辑器与 diff 默认选项](../../assets/images/ai/orca-getting-started/11-settings-general.jpg)
+![Settings 的 General 页面：工作区目录、浏览器、编辑器与 diff 默认选项](/assets/images/ai/orca-getting-started/11-settings-general.jpg)
 
 - **General**：更新策略（Check / Install / Off）、Orca CLI 注册、编辑器换行与行尾、默认主机。
 - **Appearance**：主题、强调色、界面密度、字体、界面语言。
@@ -343,7 +343,7 @@ Orca 的编辑器基于 Monaco（VS Code 同款内核），定位是「编辑器
 - **Integrations**：GitHub、Linear、Jira、Bitbucket、MiniMax。
 - **Plugins**：主题、编辑器、面板、命令等扩展。
 
-![Settings → Agents：Chat 与 Terminal 默认模式、默认 Agent 和权限模式](../../assets/images/ai/orca-getting-started/12-settings-agents.png)
+![Settings → Agents：Chat 与 Terminal 默认模式、默认 Agent 和权限模式](/assets/images/ai/orca-getting-started/12-settings-agents.png)
 
 还有一个容易被忽略的 **Floating Workspace**：一个与仓库无关的浮动空间，可以放终端、浏览器和 Markdown 标签，适合记笔记或临时查资料。
 
@@ -359,7 +359,7 @@ Bot 是常驻的助手，可以从 Slack、Linear、GitHub 或定时任务接收
 
 默认只有所有者能使用 Bot；可以在 **Who can ask** 里授权其他人。由于请求会以你的权限在你的机器上执行，只应添加可信的人。
 
-![Bot 的 Home 视图：按 Needs you、In progress、Planned、Closed 组织任务](../../assets/images/ai/orca-getting-started/13-bot-home.webp)
+![Bot 的 Home 视图：按 Needs you、In progress、Planned、Closed 组织任务](/assets/images/ai/orca-getting-started/13-bot-home.webp)
 
 ### 11.2 Agent 编排
 
@@ -409,7 +409,7 @@ orca screenshot --json
 
 Agent 也可以通过 `orca-cli` 技能获得这套命令的使用知识。这意味着 Agent 能自己创建 Worktree、开终端、操作浏览器、跑定时任务，而不需要你手动点界面。
 
-![通过 CLI 创建 Worktree 后，终端里显示 ready 信息和分支、路径](../../assets/images/ai/orca-getting-started/14-cli-worktree.jpg)
+![通过 CLI 创建 Worktree 后，终端里显示 ready 信息和分支、路径](/assets/images/ai/orca-getting-started/14-cli-worktree.jpg)
 
 ### 11.4 远程与 SSH
 
@@ -419,7 +419,7 @@ Orca 提供三种远程执行方式，全部使用你自己的机器或云账号
 - **Remote Orca Server**：在一台常开的机器上运行 Orca 运行时，其他设备通过配对连接。会话不会因为笔记本合盖而中断。通常配合 Tailscale 使用；无头 Linux 可以运行 `orca-ide serve --bind <ip> --pairing-address <ip>`。
 - **Cloud VM / 按工作区环境**：为每个 Worktree 创建干净、可丢弃的沙箱，通过 `orca.yaml` 和生命周期脚本定义创建、挂起、恢复、销毁。需要在 **Settings → Experimental** 启用，并自带云厂商账号。
 
-![Settings → SSH：管理远程主机并测试连接](../../assets/images/ai/orca-getting-started/15-ssh-settings.jpg)
+![Settings → SSH：管理远程主机并测试连接](/assets/images/ai/orca-getting-started/15-ssh-settings.jpg)
 
 ### 11.5 移动端
 
@@ -427,7 +427,7 @@ iOS/Android 应用可以配对桌面 Orca 或 Remote Orca Server，在手机上�
 
 配对码属于敏感信息，桌面端的配对邀请 10 分钟后过期。手机能读取工作区文件、向终端输入并控制 Agent，所以设备安全很重要。桌面应用关闭后，直连/LAN 会话会断开，Relay 连接则跟随桌面端的 Relay 状态。
 
-![Orca 移动端：查看主机状态、恢复会话、账户用量与快捷操作](../../assets/images/ai/orca-getting-started/16-mobile.jpg)
+![Orca 移动端：查看主机状态、恢复会话、账户用量与快捷操作](/assets/images/ai/orca-getting-started/16-mobile.jpg)
 
 ### 11.6 插件与通知
 

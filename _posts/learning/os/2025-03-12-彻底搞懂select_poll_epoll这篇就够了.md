@@ -36,8 +36,6 @@ math: True
 
 按照我们的理解，select 管理多个 Socket 的模型如下图所示：
 
-![select管理多个Socket的模型](/assets/images/learning/os/select-poll-epoll/select-model.png)
-
 这里要注意一下内核态和用户态的交互，用户程序访问不了内核空间。
 
 所以，我们调用 select 会把所有要管理的 socket 的 fd (文件描述符，Linux下皆为文件，简单理解就是通过 fd 能找到这个 socket)传到内核中。
@@ -47,8 +45,6 @@ math: True
 假设此时客户端发送了数据，网卡接收到的数据塞到对应的 socket 的接收队列中，此时 socket 知道来数据了，那如何唤醒 select 呢？
 
 其实每个 socket 有个属于自己的睡眠队列，select 会安排一个内应，即在被管理的 socket 的睡眠队列里面塞入一个 entry。
-
-![socket睡眠队列中的entry](/assets/images/learning/os/select-poll-epoll/socket-entry.png)
 
 当 socket 接收到网卡的数据后，就会去它的睡眠队列里遍历 entry，调用 entry 设置的 callback 方法，这个 callback 方法里就能唤醒 select ！
 
@@ -89,8 +85,6 @@ epoll 主要就是基于上面两点做了优化。
 首先，搞了个叫 epoll_ctl 的方法，这方法就是用来管理维护 epoll 所监控的哪些 socket。
 
 如果你的 epoll 要新加一个 socket 来管理，那就调用 epoll_ctl，要删除一个 socket 也调用 epoll_ctl，通过不同的入参来控制增删改。
-
-![epoll的socket集合管理](/assets/images/learning/os/select-poll-epoll/epoll-socket-set.png)
 
 这样，在内核里面就维护了此 epoll 管理的 socket 集合，这样就不用每次调用的时候都得把所有管理的 fds 拷贝到内核了。
 

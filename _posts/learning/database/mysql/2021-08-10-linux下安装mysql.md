@@ -20,21 +20,15 @@ updated: 2021-08-10 22:17
 yum -y list mysql*
 ```
 
-![](assets/images/learning/database/mysql/install-mysql-on-linux/1698037425664-8e52a506-6aee-4fdf-b653-be339f62048b.png)
-
 ```bash
 yum install mariadb-devel.x86_64
 ```
-
-![](assets/images/learning/database/mysql/install-mysql-on-linux/1698037425748-8848fbe1-7597-4522-972d-bacfca13b517.png)
 
 **若安装错误，可使用yum命令讲mysql（mariadb卸载）**
 
 ```bash
 yum remove mysql mysql-server mysql-libs mysql-server
 ```
-
-![](assets/images/learning/database/mysql/install-mysql-on-linux/1698037425832-a26d80a7-231a-4642-93cb-088cb80bfe00.png)
 
 ## **方法二 下载tar包进行安装**
 
@@ -43,8 +37,6 @@ yum remove mysql mysql-server mysql-libs mysql-server
 ```plain text
 官网下载地址： [https://dev.mysql.com/downloads/mysql/5.6.html#downloads](https://dev.mysql.com/downloads/mysql/5.6.html#downloads)
 ```
-
-![](assets/images/learning/database/mysql/install-mysql-on-linux/1698037425920-067cce0b-2cf0-46cb-b1dd-7c13112c04d4.png)
 
 ## **2、使用wget命令将压缩包下载到服务器**
 
@@ -59,8 +51,6 @@ wget https://cdn.mysql.com//Downloads/MySQL-5.7/mysql-5.7.26-linux-glibc2.12-x86
 ```bash
 tar –zxvf mysql-5.7.26-linux-glibc2.12-x86_64.tar.gz
 ```
-
-![](assets/images/learning/database/mysql/install-mysql-on-linux/1698037426009-8f8050cd-9d95-47be-b1ba-ddfa97fb9d7a.png)
 
 ## **4、将解压后的文件夹复制到安装目**
 
@@ -119,15 +109,11 @@ _**datadir**__:数据库数据存储目录，这个就是前面mkdir data前面�
 
 *记住最后几个字符生成的临时数据库登录密码记住是冒号后面的都是密码（如下图）*
 
-![](assets/images/learning/database/mysql/install-mysql-on-linux/1698037426087-aab8c93e-653d-49ce-ae41-c56ae45bae61.png)
-
 *如果出现:****initialize specified but the data directory has files in it. Aborting****错误，请将data目录下的所有文件都删除，再进行初始化安装命令。*
 
 ## **开启mysql服务**
 
 ./support-files/mysql.server start （sevice mysql start）
-
-![](assets/images/learning/database/mysql/install-mysql-on-linux/1698037426165-5b9d2e7d-05fe-466a-9a54-69bc48312afc.png)
 
 **配置mysql的环境变量**
 

@@ -48,8 +48,6 @@ CLion 是 Jetbrains 团队提供的 C/C++ 开发工具。所以，所以和我�
 
 友情提示：如果网络不是很好的胖友，可以选择和艿艿一样，使用 Gitee 提供的镜像仓库 [https://gitee.com/mirrors/redis.git](https://gitee.com/mirrors/redis.git)
 
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037822980-699581b7-8924-4dd9-87d6-37f74512e73b.gif)
-
 克隆 Redis 仓库
 
 这里，我们使用的 Redis 版本是 **6.2.5**。
@@ -62,15 +60,11 @@ CLion 是 Jetbrains 团队提供的 C/C++ 开发工具。所以，所以和我�
 
 克隆完项目后，CLion 会进行 Importing 导入项目，耐心等待一下。如下图所示：
 
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823086-63f3c181-655d-4bd5-a28e-5c876b0de953.png)
-
 导入项目
 
 # 4. 编译项目
 
 导入完成后，打开 Makefile 文件，点击 default:all 绿色箭头，开始项目的编译。如下图所示：
-
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823230-9c9f7c20-99e1-4bfc-baac-7c9d6cc98940.png)
 
 编译项目
 
@@ -78,23 +72,15 @@ CLion 是 Jetbrains 团队提供的 C/C++ 开发工具。所以，所以和我�
 
 ① 配置 Redis Server 的启动项，操作如下图所示：
 
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823333-5da44521-c060-4358-b55f-75bd73a418ab.png)
-
 配置 Redis Server 启动项
-
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823428-72c472e9-febb-4c24-a44b-d8aec1eabed7.png)
 
 配置 Redis Server 启动项
 
 ② 打开 server.c 文件，在 #main(…) 方法上，添加一个**方法断点**，它是 Redis Server 的启动入口。如下图所示：
 
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823509-417e27c6-a12b-44e2-b520-ae873bc13a1b.png)
-
 设置 Redis Server main 断点
 
 ③ **Debug** 右上方的 redis-server 启动项，成功进入 #main(…) 方法的断点。如下图所示：
-
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823594-df63fea3-8c72-49b5-9148-6364fbc09df2.png)
 
 进入 Redis Server main 断点
 
@@ -114,13 +100,9 @@ plain 22315:M 28 Jul 2021 01:23:37.535 # Server initialized 22315:M 28 Jul 2021 
 
 ① 打开 ae.c 文件，在 #aeProcessEvents(…) 方法的如图处，打上一个**端点**，用于调试 Redis Server 处理各种来自 Redis Client 的 IO 事件。如下图所示：
 
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823707-5e2ee55f-432a-4d00-8b16-f8d9819dd2a1.png)
-
 设置 Redis Server ae 断点
 
 ② 打开 IDE Terminal，运行 redis-cli 启动一个 Redis Client，连接上 Redis Server。如下图所示：
-
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823819-f7ecf42c-8afe-4872-a4f0-641c9c975e3e.png)
 
 启动 Redis Client
 
@@ -129,8 +111,6 @@ plain 22315:M 28 Jul 2021 01:23:37.535 # Server initialized 22315:M 28 Jul 2021 
 打开 Debug 窗口，点击左下方的**绿色**小箭头，恢复 Redis Server 的执行。
 
 ③ 回到 redis-cli 命令行，输入 get key 指令，向 Redis Server 发起一次 get 请求。效果如下图所示：
-
-![](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/1698037823928-0ddd80d1-25df-4629-ac27-d4344581fa09.png)
 
 Redis Client 读取 key
 
@@ -152,6 +132,6 @@ Redis 源码是使用 C 实现的，对于 Java 程序员的我们来说，还�
 
 主要优点是针对 Redis 5.X 版本，比较新。具体内容如何，艿艿也不是很确定。可以备一本，在看到源码卡壳的时候，作为字典查一查，也是不错的选择哈~
 
-③ [《Redis源码剖析与实战》](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/184d59981e2b62d539ae6e4732a8badb.jpg)，针对 Redis 版本不详，极客时间 2021 年出的，可能是 Redis 6.X 版本。
+③ 《Redis源码剖析与实战》，针对 Redis 版本不详，极客时间 2021 年出的，可能是 Redis 6.X 版本。
 
-这个专栏，目前还在更新，艿艿准备养肥之后，花 1-2 周撸一撸，嘿嘿！作者（蒋德钧）之前出的[《Redis核心技术与实战》](assets/images/learning/database/redis/redisson-redlock-source-code-analysis-debug-environment-setup-redis-6-x/bc2c20a873b8d016029fb615f96fcd1e.jpg) 非常不错，我大飞哥好评连连！
+这个专栏，目前还在更新，艿艿准备养肥之后，花 1-2 周撸一撸，嘿嘿！作者（蒋德钧）之前出的《Redis核心技术与实战》 非常不错，我大飞哥好评连连！

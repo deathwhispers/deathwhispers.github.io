@@ -121,7 +121,7 @@ ReplicaSet也可以作为 [Horizontal Pod Autoscalers (HPA)](https://kubernetes.
 
 [hpa-rs.yaml](https://raw.githubusercontent.com/kubernetes/kubernetes.github.io/master/docs/concepts/workloads/controllers/hpa-rs.yaml)
 
-![Horizontal Pod Autoscaler 示意图](../../../assets/images/learning/docker/replicaset/b6d54e217130858448902546cff85028.svg)
+![Horizontal Pod Autoscaler 示意图](/assets/images/learning/docker/replicaset/b6d54e217130858448902546cff85028.svg)
 
 ```yaml
 apiVersion: autoscaling/v1

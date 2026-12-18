@@ -260,7 +260,6 @@ public interface BlogMapper {
     List<BlogInfo> queryInfoById(Map<String , Integer> map);
 }
 
-
 ```
 
 接下来 ，重头戏，我们开始对前边那张图里涉及到的各个小组件进行编码。
@@ -947,31 +946,21 @@ public ItemWriter<BlogInfo> writerNew(DataSource dataSource) {
 
 对应的mapper方法：
 
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
-
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/41c518264bbaf02f5ea3260712b80585.png)
 
 数据处理器 MyItemProcessorNew：
-
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
 
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/bfba4b0b0b1e6127c9666074bad83d4c.png)
 
 数据输出器，新插入到别的数据库表去，特意这样为了测试：
 
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
-
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/febe414687204d69b5a50cb8736d3e5a.png)
 
 当然我们的数据库为了测试这个场景，也是新建了一张表，bloginfonew 表。
 
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
-
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/97f8126deb784376dbe19736adb8d80f.png)
 
 接下来，我们新写一个接口来执行新的这个job：
-
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
 
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/0f17341c78d41ccdaf6f49bbfe6c1e25.png)
 
@@ -993,13 +982,9 @@ public void testJobNew(@RequestParam("authorId") String authorId) throws JobPara
 
 ok，我们来调用一些这个接口：
 
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
-
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/f2191b1e2bab3b169962e1f16bc8bbfe.png)
 
 看下控制台：
-
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
 
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/9d3af23666874e2ccc9faffa6e12036e.png)
 
@@ -1011,13 +996,9 @@ ok，我们来调用一些这个接口：
 
 8. 注释掉druid连接池 jar依赖
 
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
-
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/2f0cb84a8a6e69d212e1c738808a378b.png)
 
 9. yml里替换连接池配置
-
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
 
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/09915c1a98fdcffb33151ade8eca9c0d.png)
 
@@ -1039,25 +1020,17 @@ ok，我们来调用一些这个接口：
 
 当然你想配，也是可以的：
 
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
-
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/899c6154e78b188153182934666ac1bf.png)
 
 所以我们剔除掉druid链接池后，我们再来调用一下新接口：
-
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
 
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/0a3a5eaf237e7fdd0b87c5157786239e.png)
 
 可以看到，从数据库获取数据并进行批次处理写入job是成功的：
 
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
-
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/fee5bb1806ba1988456f066666ab8301.png)
 
 新的表里面插入的数据都进行了自己写的逻辑处理：
-
-![](assets/images/learning/spring/2025-12-01-spring-batch-strong-but-you-dont-know-how-to-use-it/18c3f091e4165a05d76fb1e01753329d.svg)
 
 ![](/assets/images/learning/spring/spring-batch-strong-but-you-dont-know-how-to-use-it/0d91bc62d4120fbe6f6b5d835741384e.png)
 

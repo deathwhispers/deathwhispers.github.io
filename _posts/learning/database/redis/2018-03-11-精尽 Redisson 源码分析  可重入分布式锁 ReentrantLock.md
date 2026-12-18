@@ -43,8 +43,6 @@ RedissonLock 实现了前 6 点，而第 7 点需要通过 [org.redisson.Redisso
 
 我们来看看 Redisson 锁相关的整体类图，如下：
 
-![](assets/images/learning/database/redis/redisson-reentrant-lock-source-code-analysis/1698037825340-010edb65-8d16-45c5-9fbd-1068f299e363.png)
-
 RLock 接口
 
 - [org.redisson.api.RLockAsync](https://github.com/YunaiV/redisson/blob/master/redisson/src/main/java/org/redisson/api/RLockAsync.java)，定义了异步操作的接口。

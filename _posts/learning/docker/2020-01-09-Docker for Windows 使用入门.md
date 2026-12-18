@@ -206,8 +206,6 @@ PS C:\Users\jdoe> docker run -d -p 80:80 --name webserver nginxUnable to find im
 
 （由于您指定了默认HTTP端口，因此无需在URL的末尾追加：80）。
 
-![](../../../Program%20Files/Typora/assets/Docker%20for%20Windows%20使用入门/1620.png)
-
 7.运行docker ps时，您的网络服务器正在运行，以查看容器上的详细信息。
 
 ```plain text
@@ -232,7 +230,7 @@ nginx网络服务器将继续在该端口上的容器中运行，直到您停止
 
 为此，请搜索PowerShell，右键单击，然后选择以管理员身份运行。
 
-![](../../../assets/images/learning/docker/docker-for-windows-intro/e836527f710a6ebf22547e600178e9db.png)
+![](/assets/images/learning/docker/docker-for-windows-intro/e836527f710a6ebf22547e600178e9db.png)
 
 当系统询问您是否允许此应用更改您的设备时，单击是。
 

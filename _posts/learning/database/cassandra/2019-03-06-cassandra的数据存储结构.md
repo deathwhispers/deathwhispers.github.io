@@ -35,8 +35,6 @@ CommitLog 的数据只有一种，那就是按照一定格式组成 byte 组数�
 
 ### 图 1. CommitLog 的相关的类结构图
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037629788-7e605634-071e-4c36-b449-509f1ff8ebaa.jpg)
-
 它持久化的策略也很简单，就是首先将用户提交的数据所在的对象 RowMutation 序列化成 byte 数组，然后把这个对象和 byte 数组传给 LogRecordAdder 对象，由 LogRecordAdder 对象调用 CommitLogSegment 的 write 方法去完成写操作，这个 write 方法的代码如下：
 
 ### 清单 1. CommitLogSegment. write
@@ -64,14 +62,11 @@ Object serializedRow){
     ...
 }
 
-
 ```
 
 这个代码的主要作用就是如果当前这个根据 columnFamily 的 id 还没有被序列化过，将会根据这个 id 生成一个 CommitLogHeader 对象，记录下在当前的 CommitLog 文件中的位置，并将这个 header 序列化，覆盖以前的 header。这个 header 中可能包含多个没有被序列化到磁盘中的 RowMutation 对应的 columnFamily 的 id。如果已经存在，直接把 RowMutation 对象的序列化结果写到 CommitLog 的文件缓存区中后面再加一个 CRC32 校验码。Byte 数组的格式如下：
 
 ### 图 2. CommitLog 文件数组结构
-
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037629892-79073577-4d58-40f4-b717-b1dae5e7daab.png)
 
 上图中每个不同的 columnFamily 的 id 都包含在 header 中，这样做的目的是更容易的判断那些数据没有被序列化。
 
@@ -111,23 +106,17 @@ public static void recover(File[] clogs) throws IOException{
 
 ### 图 3. CommitLog 数据格式的变化过程
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037629971-77a5b90e-9197-485a-b5a8-158a08b233c2.png)
-
 ### Memtable 内存中数据结构
 
 Memtable 内存中数据结构比较简单，一个 ColumnFamily 对应一个唯一的 Memtable 对象，所以 Memtable 主要就是维护一个 ConcurrentSkipListMap<DecoratedKey, ColumnFamily> 类型的数据结构，当一个新的 RowMutation 对象加进来时，Memtable 只要看看这个结构是否 <DecoratedKey, ColumnFamily> 集合已经存在，没有的话就加进来，有的话取出这个 Key 对应的 ColumnFamily，再把它们的 Column 合并。Memtable 相关的类结构图如下：
 
 ### 图 4. Memtable 相关的类结构图
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630066-0d238d91-4083-4748-b558-f6196dcaf7c5.png)
-
 Memtable 中的数据会根据配置文件中的相应配置参数刷到本地磁盘中。这些参数在上一篇中已经做了详细说明。
 
 前面已经多处提到了 Cassandra 的写的性能很好，好的原因就是因为 Cassandra 写到数据首先被写到 Memtable 中，而 Memtable 是内存中的数据结构，所以 Cassandra 的写是写内存的，下图基本上描述了一个 key/value 数据是怎么样写到 Cassandra 中的 Memtable 数据结构中的。
 
 ### 图 5. 数据被写到 Memtable
-
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630154-b790ed74-af90-4976-af87-8d023f554d97.png)
 
 ---
 
@@ -137,15 +126,11 @@ Memtable 中的数据会根据配置文件中的相应配置参数刷到本地�
 
 ### 图 6. SSTable 持久化类结构图
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630263-690c8356-82d7-48ab-b0d7-b6c27ddcde6d.png)
-
 Memtable 的条件满足后，它会创建一个 SSTableWriter 对象，然后取出 Memtable 中所有的 <DecoratedKey, ColumnFamily> 集合，将 ColumnFamily 对象的序列化结构写到 DataOutputBuffer 中。接下去 SSTableWriter 根据 DecoratedKey 和 DataOutputBuffer 分别写到 Date、Index 和 Filter 三个文件中。
 
 Data 文件格式如下：
 
 ### 图 7. SSTable 的 Data 文件结构
-
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630377-fe465977-1eab-433c-ae35-6763928439fc.png)
 
 Data 文件就是按照上述 byte 数组来组织文件的，数据被写到 Data 文件中是接着就会往 Index 文件中写，Index 中到底写什么数据呢？
 
@@ -153,21 +138,15 @@ Data 文件就是按照上述 byte 数组来组织文件的，数据被写到 Da
 
 ### 图 8. Index 文件结构
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630462-7ca7d827-9a4a-4a8b-a56d-127318d7c72e.png)
-
 Index 文件实际上就是 Key 的一个索引文件，目前只对 Key 做索引，对 super column 和 column 都没有建索引，所以要匹配 column 相对来说要比 Key 更慢。
 
 Index 文件写完后接着写 Filter 文件，Filter 文件存的内容就是 BloomFilter 对象的序列化结果。它的文件结构如图 9 所示：
 
 ### 图 9. Filter 文件结构
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630542-ebe760aa-bc7d-4c14-a80c-c2dcd5c38485.png)
-
 BloomFilter 对象实际上对应一个 Hash 算法，这个算法能够快速的判断给定的某个 Key 在不在当前这个 SSTable 中，而且每个 SSTable 对应的 BloomFilter 对象都在内存中，Filter 文件指示 BloomFilter 持久化的一个副本。三个文件对应的数据格式可以用下图来清楚的表示：
 
 ### 图 10. SSTable 数据格式转化
-
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630640-2178a3a0-a0d2-48a2-93c6-c61b9aaa31d2.png)
 
 这个三个文件写完后，还要做的一件事件就是更新前面提到的 CommitLog 文件，告诉 CommitLog 的 header 所存的当前 ColumnFamily 的没有写到磁盘的最小位置。
 
@@ -185,8 +164,6 @@ BloomFilter 对象实际上对应一个 Hash 算法，这个算法能够快速�
 
 ### 图 11. Insert 相关类图
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630730-6ccb1da1-a4be-44f2-a611-3af9dc682385.png)
-
 大慨的写入逻辑是这样的：
 
 CassandraServer 接收到要写入的数据时，首先创建一个 RowMutation 对象，再创建一个 QueryPath 对象，这个对象中保存了 ColumnFamily、Column Name 或者 Super Column Name。接着把用户提交的所有数据保存在 RowMutation 对象的 Map<String, ColumnFamily> 结构中。接下去就是根据提交的 Key 计算集群中那个节点应该保存这条数据。这个计算的规则是：将 Key 转化成 Token，然后在整个集群的 Token 环中根据二分查找算法找到与给定的 Token 最接近的一个节点。如果用户指定了数据要保存多个备份，那么将会顺序在 Token 环中返回与备份数相等的节点。这是一个基本的节点列表，后面 Cassandra 会判断这些节点是否正常工作，如果不正常寻找替换节点。还有还要检查是否有节点正在启动，这种节点也是要在考虑的范围内，最终会形成一个目标节点列表。最后把数据发送到这些节点。
@@ -194,8 +171,6 @@ CassandraServer 接收到要写入的数据时，首先创建一个 RowMutation 
 接下去就是将数据保存到 Memtable 中和 CommitLog 中，关于结果的返回根据用户指定的安全等级不同，可以是异步的，也可以是同步的。如果某个节点返回失败，将会再次发送数据。下图是当 Cassandra 接收到一条数据时到将数据写到 Memtable 中的时序图。
 
 ### 图 12. Insert 操作的时序图
-
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630835-f0444656-55f5-41a3-aad9-a7380340896a.png)
 
 ---
 
@@ -207,19 +182,13 @@ Cassandra 的写的性能要好于读的性能，为何写的性能要比读好�
 
 ### 图 13. 读取相关类图
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037630922-b8579f57-6acb-4bde-95b9-e3088cdcb213.jpg)
-
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu2/#N1012F)
 
 根据上面的类图读取的逻辑是，CassandraServer 创建 ReadCommand 对象，这个对象保存了用户要获取记录的所有必须指定的条件。然后交给 weakReadLocalCallable 这个线程去到 ColumnFamilyStore 对象中去搜索数据，包括 Memtable 和 SSTable。将找到的数据组装成 Row 返回，这样一个查询过程就结束了。这个查询逻辑可以用下面的时序图来表示：
 
 ### 图 14. 查询数据时序图
 
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037631069-fb3d7d9d-a110-4d18-9274-d3753393b41e.jpg)
-
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu2/#N1013B)
-
-[查看大图](assets/images/learning/database/cassandra/cassandra-data-storage-structure/image014-large.jpg)
 
 在上图中还一个地方要说明的是，取得 key 对应的 ColumnFamily 要至少在三个地方查询，第一个就是 Memtable 中，第二个是 MemtablesPendingFlush，这个是将 Memtable 转化为 SSTable 之前的一个临时 Memtable。第三个是 SSTable。在 SSTable 中查询最为复杂，它首先将要查询的 key 与每个 SSTable 所对应的 Filter 做比较，这个 Filter 保存了所有这个 SSTable 文件中含有的所有 key 的 Hash 值，这个 Hsah 算法能快速判断指定的 key 在不在这个 SSTable 中，这个 Filter 的值在全部保存在内存中，这样能快速判断要查询的 key 在那个 SSTable 中。接下去就要在 SSTable 所对应的 Index 中查询 key 所对应的位置，从前面的 Index 文件的存储结构知道，Index 中保存了具体数据在 Data 文件中的 Offset。，拿到这个 Offset 后就可以直接到 Data 文件中取出相应的长度的字节数据，反序列化就可以达到目标的 ColumnFamily。由于 Cassandra 的存储方式，同一个 key 所对应的值可能存在于多个 SSTable 中，所以直到查找完所有的 SSTable 文件后再与前面的两个 Memtable 查找出来的结果合并，最终才是要查询的值。
 
@@ -291,8 +260,6 @@ public void delete(QueryPath path, long timestamp){
 何时压缩 SSTable 文件由 Cassandra 来控制，理想的 SSTable 文件个数在 4~32 个。当新增一个 SSTable 文件后 Cassandra 会计算当期的平均 SSTable 文件的大小当新增的 SSTable 大小在平均 SSTable 大小的 0.5~1.5 倍时 Cassandra 就会调用压缩程序压缩 SSTable 文件，导致的结果就是重新建立 Key 的索引。这个过程可以用下图描述：
 
 ### 图 15 数据压缩
-
-![](assets/images/learning/database/cassandra/cassandra-data-storage-structure/1698037631168-9bee2fae-ab40-416f-9ac8-62d13821c6af.jpg)
 
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu2/#N1018B)
 

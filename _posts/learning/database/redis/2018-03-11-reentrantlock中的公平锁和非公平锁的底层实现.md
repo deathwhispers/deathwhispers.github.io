@@ -22,10 +22,6 @@ updated: 2019-05-11 22:17
 
 另外，ReentrantLock是可重入锁，不管是公平锁还是非公平锁都是可重入的。
 
-![](assets/images/learning/database/redis/reentrantlock-fair-lock-and-non-fair-lock-implementation/1698218796239-d924bbf1-ce42-40fd-bace-5a5443652fd7.png)
-
-![](assets/images/learning/database/redis/reentrantlock-fair-lock-and-non-fair-lock-implementation/1698218796332-61744097-34a4-4178-bdd6-70b17df74296.png)
-
 ### ReentrantLock中tryLock()和lock()方法的区别
 
 1. tryLock()表示尝试加锁，可能加到，也可能加不到，该方法不会阻塞线程，如果加到锁则返回true，没有加到则返回false

@@ -25,8 +25,6 @@ Cassandra 的数据模型是基于列族 （Column Family）的思维或五维�
 
 **1.Cassandra 的数据模型**
 
-![](assets/images/learning/database/cassandra/cassandra-data-model/1698037632741-353e3545-acb9-4ff4-95a5-6279062de694.png)
-
 **2.Cassandra 数据模型的基本概念**
 
 | 名称 | 说明 |

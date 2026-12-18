@@ -57,8 +57,6 @@ ColumnFamily 中几个属性的意义如下:
 
 Cassandra 是一个Key/value 系统, 从它的存储逻辑结构来看分为: Keyspace, key, ColumnFamily, Super Column 以及 Column 几个部分. 很明显我们能看出每一对key/value 都有一个寄生的容器, 所以它实际上是又一个个 map 容器构成的. 这个容器结构可以用下图表示:
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634077-20f3201d-a655-4027-9080-bea9639952b7.png)
-
 ReplicaPlacementStrategy
 
 定义数据复制策略，默认是 org.apache.cassandra.locator.RackUnawareStrategy，数据复制到其它节点没有特别的规定。org.apache.cassandra.locator.RackAwareStrategy 是将节点分为不同的 Rack，这种方式不管是存数据还是查数据，都从不同的 Rack 的节点取数据或写数据。org.apache.cassandra.locator.DatacenterShardStategy 又将节点划分为不同的 Data Center，让数据放在不同数据中心，从而保证数据的安全性，例如可以按机房划分 Data Center，从而避免一个机房出现故障，会影响整个集群
@@ -182,8 +180,6 @@ GCGraceSeconds
 
 ### 图 3. Cassandra 的工作模型
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634163-797758a4-815c-4af0-88df-1960e752aafd.gif)
-
 ### Cassandra 的启动过程
 
 这里将详细介绍 Cassandra 的启动过程。Cassandra 的启动过程大慨分为下面几个阶段：
@@ -194,8 +190,6 @@ GCGraceSeconds
 
 ### 图 4. DatabaseDescriptor 类相关的类结构
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634275-fe769ff6-0372-4b59-9b5d-0159a45a2bb4.jpg)
-
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu1/?mhsrc=ibmsearch_a&mhq=Cassandra%20%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AF%A6%E8%A7%A3#N10145)
 
 **创建每个 Table 的实例**
@@ -204,13 +198,9 @@ GCGraceSeconds
 
 ### 图 5. Table 相关的类图
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634381-a8e21d3b-f10a-4199-ba0b-57fbf0c37b6f.jpg)
-
 一个 Keyspace 对应一个 Table，一个 Table 持有多个 ColumnFamilyStore，而一个 ColumnFamily 对应一个 ColumnFamilyStore。Table 并没有直接持有 ColumnFamily 的引用而是持有 ColumnFamilyStore，这是因为 ColumnFamilyStore 类中不仅定义了对 ColumnFamily 的各种操作而且它还持有 ColumnFamily 在各种状态下数据对象的引用，所以持有了 ColumnFamilyStore 就可以操作任何与 ColumnFamily 相关的数据了。与 ColumnFamilyStore 相关的类如图 6 所示
 
 ### 图 6. ColumnFamilyStore 相关的类
-
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634487-e9268a0d-2f89-4f6a-b325-4f754f2d508d.jpg)
 
 **CommitLog 日志恢复**
 
@@ -254,10 +244,6 @@ StorageLoadBalancer.instance.startBroadcasting 服务。这个服务是每个一
 
 ### 图 7. StorageService 服务启动时序图
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634590-ea0c5930-2656-4724-a880-87ec1c51b051.jpg)
-
-[查看大图](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/image007-large.jpg)
-
 以上是 AutoBootstrap 模式启动，如果是以非 AutoBootstrap 模式启动，那么启动将会非常简单，这个过程如下：
 
 检查配置项 InitialToken 有没有指定，如果指定了初始 Token，使用用户指定的 Token，否则将根据 Partitioner 配置项指定的数据分配策略生成一个默认的 Token，并把它写到系统表中。
@@ -295,8 +281,6 @@ body：消息内容，是一个 byte 数组，用来存放序列化的消息主�
 
 ### 图 8. message 消息结构
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634699-5b273a59-e925-45ac-bfec-34fdeda34060.gif)
-
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu1/?mhsrc=ibmsearch_a&mhq=Cassandra%20%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AF%A6%E8%A7%A3#N101D9)
 
 当组装成一个 message 后，再将这个消息按照 Gossip 协议组装成一个 pocket 发送到目的地址。关于这个 pocket 数据包的结构如下：
@@ -309,8 +293,6 @@ body：包体，message 的序列化字节数据。
 
 ### 图 9. 通信协议包的结构
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634787-4926166a-aecf-4abb-bdbf-e08a670657bf.gif)
-
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu1/?mhsrc=ibmsearch_a&mhq=Cassandra%20%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AF%A6%E8%A7%A3#N101ED)
 
 当另外一个节点接受到 Syn 消息后，反序列化 message 的 byte 数组，它会取出这个消息的 verb 执行相应的动作，Syn 的 verb 就是解析出发送节点传过来的节点的状态信息与本地节点的状态信息进行比对，看哪边的状态信息更新，如果发送方更新，将这个更新的状态所对应的节点加入请求列表，如果本地更新，则将本地的状态再回传给发送方。回送的消息是 Ack，当发送方接受到这个 Ack 消息后，将接受方的状态信息更新的本地对应的节点。再将接收方请求的节点列表的状态发送给接受方，这个消息是 Ack2，接受方法接受到这个 Ack2 消息后将请求的节点的状态更新到本地，这样一次状态同步就完成了。
@@ -319,19 +301,11 @@ body：包体，message 的序列化字节数据。
 
 ### 图 10. 节点状态同步相关类结构图
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634877-d04613d8-7107-4471-87be-6da3d9e1d227.jpg)
-
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu1/?mhsrc=ibmsearch_a&mhq=Cassandra%20%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AF%A6%E8%A7%A3#N101FB)
-
-[查看大图](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/image010-large.jpg)
 
 节点的状态同步操作有点复杂，如果前面描述的还不是很清楚的话，再结合下面的时序图，你就会更加明白了，如图 11 所示：
 
 ### 图 11. 节点状态同步时序图
-
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037634976-4f9d053f-5cd6-49d2-9903-83b2388cc721.jpg)
-
-[查看大图](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/image011-large.jpg)
 
 上图中省去了一部分重复的消息，还有节点是如何更新状态也没有在图中反映出来，这些部分在后面还有介绍，这里也无法完整的描述出来。
 
@@ -341,8 +315,6 @@ body：包体，message 的序列化字节数据。
 
 ### 图 12. 更新状态相关的类
 
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037635075-c4d331e6-72ec-40d3-99ac-68d8e2cac5cd.jpg)
-
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu1/?mhsrc=ibmsearch_a&mhq=Cassandra%20%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AF%A6%E8%A7%A3#N10222)
 
 从上图可以看出节点的状态信息由 ApplicationState 表示，并保存在 EndPointState 的集合中。状态的修改将会通知 IendPointStateChangeSubscriber，继而再更新 Subscriber 的具体实现类修改相应的状态。
@@ -350,8 +322,6 @@ body：包体，message 的序列化字节数据。
 下面是新节点加入的时序图，如图 13 所示：
 
 ### 图 13. 新加入节点的时序图
-
-![](assets/images/learning/database/cassandra/cassandra-configuration-startup-and-cluster/1698037635178-816b53be-e71d-4a07-9375-26e58044fbb0.jpg)
 
 [点击查看大图](https://www.ibm.com/developerworks/cn/opensource/os-cn-cassandraxu1/?mhsrc=ibmsearch_a&mhq=Cassandra%20%E5%88%86%E5%B8%83%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AF%A6%E8%A7%A3#N10230)
 
